@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id),log=t=>$('term').textContent+='> '+t+'\n
 const get=()=>{try{return localStorage.getItem('hbMod')==='1'}catch(e){return false}};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 log(get()?'Mod menu installed. Launcher ready.':'Mod menu not installed yet.');
-$('install').onclick=async()=>{log('Downloading the latest game and mod menu...');try{const c=await caches.open('hb');for(const u of ['index.html','game/index.html','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js']){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw 0;await c.put(u,r);log('Got '+u.split('/').slice(-2).join('/'))}localStorage.setItem('hbMod','1');log('Done. Mod menu installed.')}catch(e){log('Failed. Check your internet and try again.')}};
-$('play').onclick=()=>location.href='game/index.html?mod='+(get()?1:0);
+$('install').onclick=async()=>{log('Downloading the latest game and mod menu...');try{const c=await caches.open('hb');for(const u of ['index.html','game.html','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js']){const r=await fetch(u,{cache:'reload'});if(!r.ok)throw 0;await c.put(u,r);log('Got '+u.split('/').slice(-2).join('/'))}localStorage.setItem('hbMod','1');log('Done. Mod menu installed.')}catch(e){log('Failed. Check your internet and try again.')}};
+$('play').onclick=()=>location.href='game.html?mod='+(get()?1:0);
 document.querySelectorAll('.off').forEach(b=>b.onclick=()=>log(b.textContent+': design only, this does nothing.'));
 </script></body></html>
